@@ -1,0 +1,11 @@
+{
+  "name": "launch-audit",
+  "version": "1.0.0",
+  "description": "Audit whether a web product is ready to launch: live-site checks (indexing, share previews, trust pages, security headers) plus a repository review for leaked secrets and unverified payment webhooks.",
+  "author": {
+    "name": "grape0919"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/grape0919/launch-audit",
+  "keywords": ["launch", "audit", "seo", "pre-launch", "checklist"]
+}

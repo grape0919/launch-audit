@@ -41,6 +41,25 @@ Exit codes: `0` no failures, `1` at least one failure, `2` the site could not be
 
 Run it on your home page, then on one or two other important pages. Problems often differ per route.
 
+## Use it as a Claude Code skill
+
+This repository is also a Claude Code plugin. Installed that way, Claude runs the script for you, checks the things a script cannot (leaked secrets in the repo, unverified payment webhooks, missing error pages), and returns one ranked list of blockers with fixes.
+
+In Claude Code:
+
+```
+/plugin marketplace add grape0919/launch-audit
+/plugin install launch-audit@launch-audit
+```
+
+Then open your project and ask:
+
+```
+Is this ready to launch? The site is at https://example.com
+```
+
+The skill is in `skills/launch-audit/SKILL.md`, and the script it runs is in `skills/launch-audit/scripts/audit.mjs`. The `audit.mjs` at the repository root is a one-line entry point to the same script.
+
 ## What it checks
 
 | Group | Checks |

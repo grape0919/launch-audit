@@ -1,0 +1,16 @@
+{
+  "name": "launch-audit",
+  "metadata": {
+    "description": "A free pre-launch audit skill for Claude Code, with a zero-dependency site audit script."
+  },
+  "owner": {
+    "name": "grape0919"
+  },
+  "plugins": [
+    {
+      "name": "launch-audit",
+      "source": "./",
+      "description": "Audit whether a web product is ready to launch: live-site checks plus a repository review."
+    }
+  ]
+}
