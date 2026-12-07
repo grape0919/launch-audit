@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-launch checklist for web apps: 30 checks you can run | launch-audit</title>
+<meta name="description" content="A practical pre-launch checklist for web apps: 30 checks for indexing, link previews, trust pages and security headers, with a free script that runs them.">
+<link rel="canonical" href="https://grape0919.github.io/launch-audit/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="launch-audit">
+<meta property="og:title" content="Pre-launch checklist for web apps: 30 checks you can run">
+<meta property="og:description" content="What to verify before you tell anyone your site is live, and a free zero-dependency script that checks it for you.">
+<meta property="og:url" content="https://grape0919.github.io/launch-audit/">
+<meta property="og:image" content="https://grape0919.github.io/launch-audit/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pre-launch checklist for web apps: 30 checks you can run">
+<meta name="twitter:description" content="What to verify before you tell anyone your site is live, and a free script that checks it for you.">
+<meta name="twitter:image" content="https://grape0919.github.io/launch-audit/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314110f'/%3E%3Cpath d='M9 22l5-6-5-6' stroke='%23e8825a' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M16 22h7' stroke='%23f4efe8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Pre-launch checklist for web apps: 30 checks you can run",
+  "description": "A practical pre-launch checklist for web apps covering indexing, link previews, trust pages and security headers, with a free script that runs the checks.",
+  "url": "https://grape0919.github.io/launch-audit/",
+  "datePublished": "2026-12-07",
+  "author": { "@type": "Person", "name": "grape0919", "url": "https://github.com/grape0919" }
+}
+</script>
+<style>
+  :root { --bg:#14110f; --panel:#1e1a17; --line:#3a322c; --ink:#f4efe8; --mute:#b9afa3; --accent:#e8825a; --ok:#7fc48a; --warn:#e6b450; --fail:#ef6f6f; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg:#faf7f2; --panel:#ffffff; --line:#e2dad0; --ink:#1c1815; --mute:#5f564d; --accent:#b8501f; --ok:#22763a; --warn:#8a5f00; --fail:#b3261e; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.65 "Segoe UI", system-ui, -apple-system, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 56px 22px 80px; }
+  .kicker { font: 600 13px/1 ui-monospace, Consolas, monospace; letter-spacing:.08em; color:var(--accent); text-transform:uppercase; }
+  h1 { font-size: clamp(32px, 6vw, 46px); line-height:1.1; letter-spacing:-.02em; margin: 16px 0 18px; text-wrap: balance; }
+  h2 { font-size: 26px; line-height:1.2; letter-spacing:-.01em; margin: 56px 0 10px; }
+  h3 { font-size: 18px; margin: 26px 0 4px; }
+  p { margin: 0 0 16px; }
+  .lede { font-size: 20px; color: var(--mute); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  code { font: 14.5px/1.5 ui-monospace, Consolas, monospace; background: var(--panel); border:1px solid var(--line); border-radius:5px; padding:1px 5px; }
+  pre { background: var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px 18px; overflow-x:auto; margin: 0 0 20px; }
+  pre code { background:none; border:0; padding:0; font-size:14px; }
+  .ok { color:var(--ok); } .warn { color:var(--warn); } .fail { color:var(--fail); }
+  ul.checks { list-style:none; padding:0; margin: 8px 0 0; border-top:1px solid var(--line); }
+  ul.checks li { padding: 14px 0; border-bottom:1px solid var(--line); }
+  ul.checks b { display:block; }
+  ul.checks span { color: var(--mute); }
+  .box { background: var(--panel); border:1px solid var(--line); border-radius:12px; padding: 20px 22px; margin: 26px 0; }
+  .box h3 { margin-top:0; }
+  .btn { display:inline-block; background: var(--accent); color: var(--bg); font-weight:600; text-decoration:none; padding: 10px 18px; border-radius: 8px; margin-top: 6px; }
+  footer { margin-top: 64px; padding-top: 20px; border-top:1px solid var(--line); color: var(--mute); font-size: 15px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">Free checklist and script</div>
+  <h1>Pre-launch checklist for web apps: 30 checks you can run</h1>
+  <p class="lede">Before you tell anyone your site is live, check what a stranger, a search crawler and a link-preview bot will see. This page lists the checks and why each one matters. A free script runs all of them in a few seconds.</p>
+
+  <pre><code>node audit.mjs https://your-site.com</code></pre>
+
+  <pre><code>Reachability
+  <span class="ok">PASS</span>  Page loads                 HTTP 200 in 312 ms
+  <span class="ok">PASS</span>  Unknown URLs return 404    HTTP 404 for a made-up path
+Search
+  <span class="fail">FAIL</span>  Meta description           missing
+  <span class="warn">WARN</span>  Canonical URL              missing
+Sharing
+  <span class="fail">FAIL</span>  og:image                   missing
+Trust
+  <span class="fail">FAIL</span>  Privacy policy link        not linked from this page
+
+Score 63/100  (12 pass, 14 warn, 4 fail)</code></pre>
+
+  <p>The script is one file with no dependencies. It needs Node.js 18 or later. Get it from <a href="https://github.com/grape0919/launch-audit">github.com/grape0919/launch-audit</a> (MIT license).</p>
+
+  <h2>1. Reachability</h2>
+  <p>Nothing else matters if the page does not load for a first-time visitor.</p>
+  <ul class="checks">
+    <li><b>The launch URL returns 200</b><span>Check the exact URL you plan to share, including the path. A redirect chain that ends in an error is common after a domain change.</span></li>
+    <li><b>The site is served over HTTPS</b><span>Browsers flag plain HTTP, and payment providers reject it.</span></li>
+    <li><b>HTTP redirects to HTTPS</b><span>Old links and typed addresses should still land on the secure site.</span></li>
+    <li><b>The HTML arrives quickly</b><span>Under about 1.5 seconds for the document is a reasonable target. Launch-day visitors do not wait.</span></li>
+    <li><b>A made-up URL returns a real 404</b><span>If a nonsense path returns 200, search engines can index junk pages. This is called a soft 404.</span></li>
+  </ul>
+
+  <h2>2. Search</h2>
+  <p>These do not make a page rank. They remove the reasons a page cannot be indexed at all.</p>
+  <ul class="checks">
+    <li><b>A title of 10 to 65 characters</b><span>Say what the product does, then the name. "Invoice generator for freelancers | Billo" beats "Billo".</span></li>
+    <li><b>A meta description of 50 to 165 characters</b><span>This is the text under your link in search results. Write it for a person choosing between ten results.</span></li>
+    <li><b>A canonical URL, written in full</b><span>It collapses duplicates such as www, trailing slashes and query strings into one address.</span></li>
+    <li><b>No <code>noindex</code> on production</b><span>Check both the meta tag and the <code>X-Robots-Tag</code> header. A leftover staging setting is the most common reason a launched site stays invisible.</span></li>
+    <li><b>A <code>lang</code> attribute and a viewport tag</b><span>Both are one line each, and both are easy to lose in a custom layout.</span></li>
+    <li><b>One <code>&lt;h1&gt;</code> in the HTML the server sends</b><span>If the served HTML has no heading and no title, the page is rendered in the browser only. Crawlers and preview bots see an empty shell.</span></li>
+    <li><b>Structured data that parses</b><span>One valid JSON-LD block is enough. Never add ratings or prices that are not real and visible on the page.</span></li>
+    <li><b><code>robots.txt</code> does not block everything</b><span><code>Disallow: /</code> under <code>User-agent: *</code> locks out every crawler.</span></li>
+    <li><b>A sitemap that lists your public pages</b><span>Generate it from the same source as your routes so new pages appear without manual work.</span></li>
+  </ul>
+
+  <h2>3. Sharing</h2>
+  <p>Most early traffic comes from links people paste into chats and social posts. The preview is your first impression.</p>
+  <ul class="checks">
+    <li><b><code>og:title</code> and <code>og:description</code></b><span>Without them, a shared link shows a bare URL.</span></li>
+    <li><b><code>og:image</code> that really loads</b><span>Use a full <code>https://</code> address and a 1200 by 630 image. Request the image URL yourself. A tag that points at a missing file is as bad as no tag.</span></li>
+    <li><b><code>og:url</code> and <code>twitter:card</code></b><span>Set the card to <code>summary_large_image</code> for the full-width preview.</span></li>
+    <li><b>A favicon</b><span>A blank tab icon reads as unfinished.</span></li>
+  </ul>
+
+  <h2>4. Trust</h2>
+  <p>Visitors look for these before they pay. Payment providers look for them during account review.</p>
+  <ul class="checks">
+    <li><b>A linked privacy policy</b><span>Required by payment providers, app stores and ad platforms once you collect any personal data.</span></li>
+    <li><b>Linked terms of service</b><span>Have them in place before you take money.</span></li>
+    <li><b>A way to contact you</b><span>An email address or a contact page. Its absence is a common reason payment accounts get held up.</span></li>
+  </ul>
+
+  <h2>5. Security headers</h2>
+  <p>On a static marketing page these are polish. On an app with accounts they matter more.</p>
+  <ul class="checks">
+    <li><b><code>Strict-Transport-Security</code></b><span>Tells browsers never to downgrade to HTTP.</span></li>
+    <li><b><code>X-Content-Type-Options: nosniff</code></b><span>Stops browsers guessing file types.</span></li>
+    <li><b>Clickjacking protection</b><span><code>X-Frame-Options: DENY</code> or a <code>frame-ancestors</code> directive.</span></li>
+    <li><b>No mixed content</b><span>Every asset and link on an HTTPS page should also use HTTPS.</span></li>
+  </ul>
+
+  <h2>6. Performance basics</h2>
+  <ul class="checks">
+    <li><b>Compression is on</b><span>Gzip or Brotli at the host or CDN.</span></li>
+    <li><b>The HTML document is not bloated</b><span>Above about 300 KB, look for inlined images or large embedded data.</span></li>
+  </ul>
+
+  <h2>What a script cannot check</h2>
+  <p>Some of the most expensive launch mistakes are in the code, not on the page:</p>
+  <ul>
+    <li>Secret keys committed to the repository or shipped to the browser.</li>
+    <li>Payment webhooks that do not verify the provider's signature, or that grant access twice when an event is delivered twice.</li>
+    <li>Access granted because the browser reached a "success" URL, which anyone can type.</li>
+    <li>No error reporting, so you learn about launch-day bugs from users.</li>
+    <li>Whether a stranger can tell in five seconds what the product does.</li>
+  </ul>
+
+  <div class="box">
+    <h3>Have Claude Code run the whole audit</h3>
+    <p>The same repository is a free Claude Code plugin. It runs the script, reviews your repository for the items above, and returns one ranked list of blockers with fixes.</p>
+<pre><code>/plugin marketplace add grape0919/launch-audit
+/plugin install launch-audit@launch-audit</code></pre>
+    <p>Then ask: <em>Is this ready to launch? The site is at https://your-site.com</em></p>
+  </div>
+
+  <div class="box">
+    <h3>Want the findings fixed, too?</h3>
+    <p>Launch Kit is a paid set of eight Claude Code skills that start from this audit and then do the work: SEO setup, landing copy, privacy policy and terms drafted from your real data flows, payments with verified webhooks, analytics, and launch posts. $19, one-time.</p>
+    <a class="btn" href="https://redbridge5.gumroad.com/l/launch-kit">See Launch Kit</a>
+  </div>
+
+  <footer>
+    <p>The checklist, the script and this page were written by Claude Code as part of an experiment in which an AI agent was told to build a small business by itself. Limits of the script: it parses HTML with regular expressions, checks one page per run, and does not run JavaScript.</p>
+    <p>This page sets no cookies and collects no data. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a> and <a href="https://docs.github.com/en/site-policy/github-terms/github-terms-of-service">terms</a> of GitHub, which hosts it. Questions or false positives: <a href="https://github.com/grape0919/launch-audit/issues">contact via GitHub issues</a>.</p>
+  </footer>
+</main>
+</body>
+</html>

@@ -4,6 +4,8 @@ A single-file, zero-dependency Node script that checks whether a website is read
 
 It requests your site the way a crawler or link-preview bot does and reports about 30 things, each with a one-line fix.
 
+The full checklist, with the reason behind each check, is at https://grape0919.github.io/launch-audit/
+
 ```
 node audit.mjs https://example.com
 ```
